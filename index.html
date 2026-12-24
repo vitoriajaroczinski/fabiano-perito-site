@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Fabiano Jaroczinski — Perito Assistente Técnico."
+    >
+
+    <title>
+        Fabiano Jaroczinski | Perito Assistente Técnico
+    </title>
+
+
+    <!-- FONTES -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Roboto:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- FONT AWESOME - ÍCONES -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Fechar menu" : "Abrir menu"
+        );
+
+        const icon = menuButton.querySelector("i");
+
+        icon.classList.toggle("fa-bars", !isOpen);
+        icon.classList.toggle("fa-xmark", isOpen);
+    });
+
+    // Fecha o menu ao clicar em qualquer link
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Abrir menu");
+
+            const icon = menuButton.querySelector("i");
+
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        });
+    });
+
+    // Fecha o menu ao voltar para o tamanho desktop
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 760) {
+            navLinks.classList.remove("active");
+
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Abrir menu");
+
+            const icon = menuButton.querySelector("i");
+
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        }
+    });
+</script>
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <a href="#inicio" class="brand">
+
+                <span class="brand-name">
+                    Fabiano Jaroczinski
+                </span>
+
+                <span class="brand-subtitle">
+                    Perito assistente técnico
+                </span>
+
+            </a>
+
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="#sobre">
+                    Sobre
+                </a>
+
+                <a href="#servicos">
+                    Serviços
+                </a>
+
+                <a href="#formacao">
+                    Formação
+                </a>
+
+                <a href="#metodo">
+                    Método
+                </a>
+
+                <a href="#contato">
+                    Contato
+                </a>
+
+                <a
+                    href="#contato"
+                    class="nav-button"
+                >
+                    Análise Gratuita
+                </a>
+
+            </nav>
+
+
+          <button
+    class="menu-button"
+    id="menuButton"
+    aria-label="Abrir menu"
+    aria-expanded="false"
+    type="button"
+        >
+        <i class="fa-solid fa-bars"></i>
+        </button>
+
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section
+            id="inicio"
+            class="section hero"
+        >
+
+            <div class="container hero-grid">
+
+
+                <div class="hero-content">
+
+
+                    <span class="eyebrow">
+                        PERÍCIAS TÉCNICAS PARA PROCESSOS JUDICIAIS
+                    </span>
+
+
+                    <h1>
+
+                        Prova técnica clara
+                        <br>
+
+                        para fortalecer sua
+                        <br>
+
+                        estratégia jurídica.
+
+                    </h1>
+
+
+                    <p>
+
+                       Perito assistente técnico com sólida experiência em processos cíveis e criminais. 
+                       Atendo advogados, escritórios e partes em todo o Brasil com laudos, pareceres e 
+                       formulação de quesitos estruturados. Especializado na reconstrução de acidentes de 
+                       trânsito, 
+                       engenharia de segurança (NR-12) e avaliação de imóveis.
+
+                    </p>
+
+
+                    <div class="button-group">
+
+
+                        <a
+                            href="#contato"
+                            class="button button-primary"
+                        >
+                            Falar com o perito
+                        </a>
+
+
+                        <a
+                            href="#servicos"
+                            class="button button-secondary"
+                        >
+                            Ver serviços
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="hero-photo-frame">
+
+                    <div class="hero-photo-inner">
+
+                        <!--
+                            TROQUE O SRC PELA FOTO REAL
+                        -->
+
+                        <img
+                            src="fabiano_foto.jpeg"
+                            alt="Foto ilustrativa do perito"
+                        >
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SOBRE
+        ====================================================== -->
+
+        <section
+            id="sobre"
+            class="section"
+        >
+
+            <div class="container">
+
+
+                <span class="eyebrow">
+                    SOBRE O PERITO
+                </span>
+
+
+                <h2>
+
+                    Mais que um laudo:
+                    precisão em engenharia
+
+                    <br class="desktop">
+
+                    alinhada à estratégia do processo.
+
+                </h2>
+
+
+
+                <div class="about-content">
+
+
+                    <div>
+
+
+                        <p>
+
+                            A prova técnica não deve apenas descrever números e conceitos — 
+                            ela precisa dialogar com a tese do processo. Unindo formação em Perícia Judicial, 
+                            registro no CREA e rigor normativo, traduzimos a 
+                            complexidade da engenharia em laudos e pareceres inquestionáveis.
+
+                        </p>
+
+
+
+
+
+                        <ul class="about-list">
+
+
+                            <li>
+
+                                <strong>
+                                    Acidentes de Trânsito:
+                                </strong>
+
+                               Reconstituição mecânica e dinâmica de colisões e atropelamentos, 
+                               determinação de velocidade e contestação de laudos oficiais.
+                            </li>
+
+
+
+                            <li>
+
+                                <strong>
+                                    Segurança em Máquinas & NR-12:
+                                </strong>
+
+                               Análise de risco (ISO 12100), 
+                               formulação de quesitos e defesa em ações cíveis e trabalhistas.
+                            </li>
+
+
+
+                            <li>
+
+                                <strong>
+                                    Avaliação de Imóveis:
+                                </strong>
+
+                                Laudos de valor de mercado (ABNT NBR 14653) 
+                                para partilhas, garantias e processos judiciais.
+                            </li>
+
+                            <strong>
+                                    Energia, Água & Saneamento: 
+                                </strong>
+
+                                Auditoria técnica e 
+                                pareceres sobre inconsistências em faturamentos, medições e infraestrutura.
+                            </li>
+
+
+                        </ul>
+
+
+
+                        <p>
+
+                            Garantimos a segurança jurídica e a clareza científica que o seu caso exige.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="tag-row">
+
+
+                    <span>
+                        Laudos técnicos
+                    </span>
+
+
+                    <span>
+                        Pareceres jurídicos
+                    </span>
+
+
+                    <span>
+                        Resposta a quesitos
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SERVIÇOS
+        ====================================================== -->
+
+        <section
+            id="servicos"
+            class="section"
+        >
+
+            <div class="container">
+
+
+                <span class="eyebrow">
+                    SERVIÇOS PRESTADOS
+                </span>
+
+
+                <h2>
+
+                    COMO POSSO AJUDAR
+                    <br>
+
+                    <span>
+                        NO SEU PROCESSO?
+                    </span>
+
+                </h2>
+
+
+                <p class="section-intro">
+
+                    Atuação técnica para identificar
+                    pontos críticos, fortalecer
+                    argumentações e transformar
+                    informações complexas em
+                    prova compreensível.
+
+                </p>
+
+
+
+                <div class="cards-grid services-grid">
+
+
+                    <!-- CARD 01 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-regular fa-folder-open"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                01
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Análise Técnica de Documentos
+                        </h3>
+
+
+                        <p>
+
+                            Identificação de inconsistências,
+                            simulações, omissões e detalhes
+                            técnicos que podem alterar o
+                            rumo do processo.
+
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- CARD 02 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-solid fa-scale-balanced"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                02
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Parecer Técnico Especializado
+                        </h3>
+
+
+                        <p>
+
+                            Elaboração de pareceres claros,
+                            embasados e alinhados à tese
+                            da parte representada.
+
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- CARD 03 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-regular fa-file-lines"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                03
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Resposta a Quesitos
+                        </h3>
+
+
+                        <p>
+
+                            Respostas técnicas detalhadas,
+                            organizadas e objetivas para
+                            fortalecer a argumentação do advogado.
+
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- CARD 04 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-regular fa-file-circle-check"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                04
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Acompanhamento da Perícia Oficial
+                        </h3>
+
+
+                        <p>
+
+                            Acompanhamento e questionamento
+                            técnico do perito nomeado quando
+                            necessário, garantindo equilíbrio
+                            na prova pericial.
+
+                        </p>
+
+
+                    </article>
+
+
+                </div>
+
+
+
+                <div class="center-button">
+
+
+                    <a
+                        href="#contato"
+                        class="button button-primary wide-button"
+                    >
+
+                        Solicite uma análise técnica
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             FORMAÇÃO
+        ====================================================== -->
+
+        <section
+            id="formacao"
+            class="section"
+        >
+
+            <div class="container">
+
+
+                <div class="section-heading-split">
+
+
+                    <div>
+
+
+                        <span class="eyebrow">
+                            FORMAÇÃO E AUTORIDADE TÉCNICA
+                        </span>
+
+
+                        <h2>
+
+                            Suporte técnico especializado para
+
+                            <span>
+                                fundamentar decisões importantes
+                            </span>
+
+                            no processo.
+
+                        </h2>
+
+
+                    </div>
+
+
+
+                    <p>
+
+                        A atuação pericial exige conhecimento técnico rigoroso,
+                         experiência prática e comunicação clara. Minha trajetória como Engenheiro Mecânico 
+                         confere a autoridade necessária para a análise precisa de documentos, formulação de 
+                         quesitos estratégicos e 
+                        identificação de pontos sensíveis na prova técnica.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="formation-grid">
+
+
+                    <div class="formation-column">
+
+
+                        <!-- GRADUAÇÃO -->
+
+                        <article class="formation-card">
+
+
+                            <div class="formation-icon">
+
+                                <i class="fa-solid fa-graduation-cap"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    Graduação
+                                </h3>
+
+
+                                <p>
+
+                                    Engenharia Mecânica -
+                                    CREA-SC: 210447-0
+
+                                </p>
+
+                            </div>
+
+
+                        </article>
+
+
+
+                        <!-- TÉCNICO -->
+
+                        <article class="formation-card">
+
+
+                            <div class="formation-icon">
+
+                                <i class="fa-solid fa-helmet-safety"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    Técnico
+                                </h3>
+
+
+                                <p>
+                                    Técnico Mecânico
+                                </p>
+
+                            </div>
+
+
+                        </article>
+
+
+                    </div>
+
+
+
+                    <!-- ESPECIALIZAÇÕES -->
+
+                    <article class="formation-card specializations">
+
+
+                        <div class="formation-icon">
+
+                            <i class="fa-solid fa-compass-drafting"></i>
+
+                        </div>
+
+
+                        <div>
+
+
+                            <h3>
+                                Especializações
+                            </h3>
+
+
+                            <ul>
+
+
+                                <li>
+                                    Perito Judicial e Assistente Técnico;
+                                </li>
+
+
+                                <li>
+                                    Reconstrução e Perícia de Acidentes de Trânsito;
+                                </li>
+
+
+                                <li>
+                                    Laudos de Segurança em Máquinas e Equipamentos (NR-12);
+                                </li>
+
+
+                                <li>
+                                    Perícia e Avaliação Imobiliária (Norma ABNT);
+                                </li>
+
+
+                                <li>
+                                    Auditoria e Perícia em Consumo de Energia Elétrica;
+                                </li>
+
+
+                                <li>
+                                    Auditoria e Perícia em Consumo de Água e Saneamento
+                                </li>
+
+
+                            </ul>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             MÉTODO
+        ====================================================== -->
+
+        <section
+            id="metodo"
+            class="section"
+        >
+
+            <div class="container">
+
+
+                <div class="section-heading-split">
+
+
+                    <div>
+
+
+                        <span class="eyebrow">
+                            MÉTODO DE TRABALHO
+                        </span>
+
+
+                        <h2>
+
+                            Da análise dos fatos à construção de uma
+
+                            <span>
+                                prova técnica consistente.
+                            </span>
+
+                        </h2>
+
+
+                    </div>
+
+
+
+                    <p>
+
+                        Um processo objetivo para entender o
+                        caso, identificar pontos técnicos
+                        relevantes e entregar uma análise clara
+                        para advogados, escritórios e partes
+                        interessadas.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="cards-grid method-grid">
+
+
+                    <!-- MÉTODO 01 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                01
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Primeira análise gratuita
+                        </h3>
+
+
+                        <p>
+
+                            Avaliação inicial do caso para
+                            entender o contexto, os documentos
+                            disponíveis e os possíveis
+                            pontos técnicos.
+
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- MÉTODO 02 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-regular fa-file-lines"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                02
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Estudo documental
+                        </h3>
+
+
+                        <p>
+
+                            Leitura técnica de documentos,
+                            laudos, prontuários, peças,
+                            registros e demais elementos
+                            do processo.
+
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- MÉTODO 03 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-regular fa-compass"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                03
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Estratégia pericial
+                        </h3>
+
+
+                        <p>
+
+                            Definição dos pontos que
+                            fortalecem a tese e precisam
+                            ser demonstrados tecnicamente.
+
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- MÉTODO 04 -->
+
+                    <article class="info-card">
+
+
+                        <div class="card-top">
+
+
+                            <span class="card-icon">
+
+                                <i class="fa-regular fa-file-circle-check"></i>
+
+                            </span>
+
+
+                            <span class="card-number">
+                                04
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+                            Entrega objetiva
+                        </h3>
+
+
+                        <p>
+
+                            Laudo, parecer ou resposta
+                            a quesitos com linguagem técnica,
+                            clara e aplicável ao processo.
+
+                        </p>
+
+
+                    </article>
+
+
+                </div>
+
+
+
+                <div class="method-cta">
+
+
+                    <div>
+
+
+                        <h3>
+                            Precisa avaliar um caso?
+                        </h3>
+
+
+                        <p>
+
+                            Envie uma mensagem e receba
+                            uma primeira orientação sobre
+                            a viabilidade da análise técnica.
+
+                        </p>
+
+
+                    </div>
+
+
+
+                    <a
+                        href="#contato"
+                        class="button button-primary"
+                    >
+
+                        Solicite uma análise gratuita
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CONTATO
+        ====================================================== -->
+
+        <section
+            id="contato"
+            class="section contact-section"
+        >
+
+            <div class="container">
+
+
+                <div class="contact-box">
+
+
+                    <span class="eyebrow">
+                        ANÁLISE GRATUITA
+                    </span>
+
+
+                    <h2>
+                        Envie seu caso para uma primeira avaliação.
+                    </h2>
+
+
+                    <p>
+
+                        Explique brevemente a situação por
+                        WhatsApp. A primeira análise ajuda
+                        a identificar se existe ponto técnico
+                        relevante para atuação pericial.
+
+                    </p>
+
+
+                  
+
+
+                    <a
+                        class="button button-primary contact-button"
+                        href="https://wa.me/5547999698892?text=Ol%C3%A1%2C%20entrei%20em%20contato%20por%20meio%20do%20site%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20a%20respeito%20dos%20servi%C3%A7os%20de%20an%C3%A1lise%20t%C3%A9cnica."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        Quero uma análise técnica
+
+                    </a>
+
+            <p>
+    <br>
+
+    E-mail:
+    <a href="mailto:fabiano@fjpericias.com.br">
+        fabiano@fjpericias.com.br
+    </a>
+    <br>
+
+    LinkedIn:
+    <a href="https://www.linkedin.com/in/fabiano-jaroczinski" target="_blank" rel="noopener noreferrer">
+        www.linkedin.com/in/fabiano-jaroczinski
+    </a>
+            </p>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+
+        <div class="container footer-content">
+
+
+            <div>
+
+
+                <strong>
+                    Fabiano Jaroczinski
+                </strong>
+
+
+                <span>
+                    Perito assistente técnico
+                </span>
+
+
+            </div>
+
+
+            <p>
+                © 2026 Fabiano Jaroczinski.
+                Todos os direitos reservados.
+                Desenvolvido por Vitória Jaroczinski.
+            </p>
+
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+
+</html>
